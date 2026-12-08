@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOUNDLY - Lost and Found System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        <span class="live-dot">●</span>
+        THE SMARTER WAY TO REUNITE LOST BELONGINGS
+    </div>
+
+    
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">F</span>
+            FOUNDLY<span class="brand-dot">.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#explore">Explore</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="login-btn"
+                onclick="showMessage('Login page coming soon!')">
+                Log in
+            </button>
+
+            <button class="nav-cta"
+                onclick="showMessage('Registration page coming soon!')">
+                Get Started ↗
+            </button>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+            ☰
+        </button>
+
+    </header>
+
+    
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-left">
+
+                <div class="eyebrow">
+                    ✳ YOUR EVENT. YOUR COMMUNITY.
+                </div>
+
+                <h1>
+                    Lost something?
+                    <span class="headline-accent">Let's bring it</span>
+                    <span class="headline-bottom">
+                        back <span class="italic-word">home.</span>
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    From unforgettable events to misplaced essentials,
+                    FOUNDLY connects lost belongings with the people
+                    who are looking for them.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="primary-btn"
+                        onclick="showMessage('Lost item reporting coming soon!')">
+                        Report a lost item ↗
+                    </button>
+
+                    <button class="outline-btn"
+                        onclick="showMessage('Found item reporting coming soon!')">
+                        I found something →
+                    </button>
+
+                </div>
+
+                <div class="community-proof">
+                    <div class="avatar-stack">
+                        <span>J</span>
+                        <span>A</span>
+                        <span>M</span>
+                        <span>+</span>
+                    </div>
+
+                    <div>
+                        <strong>One community. Many connections.</strong>
+                        <small>Making events a little less stressful.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div class="hero-right">
+
+                <div class="floating-tag tag-top">
+                    ✦ COMMUNITY POWERED
+                </div>
+
+                <div class="visual-card">
+
+                    <div class="visual-top">
+                        <span>THE LOST & FOUND BOARD</span>
+                        <span class="board-status">● ONLINE</span>
+                    </div>
+
+                    <div class="visual-heading">
+                        Every item has a way back.
+                        <span class="visual-star">✳</span>
+                    </div>
+
+                    <div class="item-preview">
+                        <div class="item-icon purple">🎧</div>
+                        <div class="item-info">
+                            <strong>Wireless Headphones</strong>
+                            <small>Lost · Main Auditorium</small>
+                        </div>
+                        <span class="item-arrow">↗</span>
+                    </div>
+
+                    <div class="item-preview">
+                        <div class="item-icon green">⌚</div>
+                        <div class="item-info">
+                            <strong>Smart Watch</strong>
+                            <small>Found · Event Hall</small>
+                        </div>
+                        <span class="item-arrow">↗</span>
+                    </div>
+
+                    <div class="item-preview">
+                        <div class="item-icon yellow">🎒</div>
+                        <div class="item-info">
+                            <strong>Backpack</strong>
+                            <small>Lost · Registration Area</small>
+                        </div>
+                        <span class="item-arrow">↗</span>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span>LOST IS NOT THE END.</span>
+                        <span>FOUNDLY © 2026</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-tag tag-bottom">
+                    ✳ GOOD THINGS FIND THEIR WAY BACK
+                </div>
+
+            </div>
+
+        </section>
+
+        
+        <div class="ticker">
+            <div class="ticker-track">
+                <span>LOST SOMETHING? ✳</span>
+                <span>FOUND SOMETHING? ✳</span>
+                <span>MAKE THE CONNECTION ✳</span>
+                <span>LOST SOMETHING? ✳</span>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <section class="how-section" id="how-it-works">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">✳ SIMPLE BY DESIGN</span>
+                    <h2>Three steps.<br>One happy ending.</h2>
+                </div>
+
+                <p>
+                    Losing something shouldn't be the end of the story.
+                    We've made finding it again simple.
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <div class="step-number">01 / REPORT</div>
+                    <div class="step-symbol">↗</div>
+                    <h3>Tell us what happened.</h3>
+                    <p>
+                        Report a lost or found belonging with its
+                        details and event information.
+                    </p>
+                </article>
+
+                <article class="step-card featured-step">
+                    <div class="step-number">02 / DISCOVER</div>
+                    <div class="step-symbol">⌕</div>
+                    <h3>Explore the board.</h3>
+                    <p>
+                        Browse reported items and look for the
+                        belongings you're trying to find.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">03 / RECONNECT</div>
+                    <div class="step-symbol">♡</div>
+                    <h3>Make the connection.</h3>
+                    <p>
+                        Connect with the right person and take
+                        the next step towards recovery.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        
+        <section class="explore-section" id="explore">
+
+            <div class="explore-heading">
+
+                <div>
+                    <span class="section-label">✳ THE COMMUNITY BOARD</span>
+                    <h2>Every lost thing<br>deserves to be found.</h2>
+                </div>
+
+                <button class="explore-btn"
+                    onclick="showMessage('Item exploration coming soon!')">
+                    Explore items ↗
+                </button>
+
+            </div>
+
+            <div class="explore-grid">
+
+                <article class="explore-card">
+
+                    <div class="product-art art-headphones">
+                        <span class="art-label">ELECTRONICS</span>
+                        <span class="product-emoji">🎧</span>
+                    </div>
+
+                    <div class="product-details">
+                        <span class="status lost-status">● LOST ITEM</span>
+                        <h3>Wireless Headphones</h3>
+                        <p>📍 Main Auditorium</p>
+                    </div>
+
+                </article>
+
+                <article class="explore-card">
+
+                    <div class="product-art art-watch">
+                        <span class="art-label">ACCESSORIES</span>
+                        <span class="product-emoji">⌚</span>
+                    </div>
+
+                    <div class="product-details">
+                        <span class="status found-status">● FOUND ITEM</span>
+                        <h3>Smart Watch</h3>
+                        <p>📍 Event Hall</p>
+                    </div>
+
+                </article>
+
+                <article class="explore-card">
+
+                    <div class="product-art art-bag">
+                        <span class="art-label">PERSONAL ITEMS</span>
+                        <span class="product-emoji">🎒</span>
+                    </div>
+
+                    <div class="product-details">
+                        <span class="status lost-status">● LOST ITEM</span>
+                        <h3>Travel Backpack</h3>
+                        <p>📍 Registration Area</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="demo-note">
+                Illustrative sample items. Real listings will be
+                loaded from the project database.
+            </p>
+
+        </section>
+
+        
+        <section class="bottom-cta" id="about">
+
+            <span class="section-label">✳ BE PART OF THE GOOD</span>
+
+            <h2>
+                Someone's looking.<br>
+                <span>Someone can help.</span>
+            </h2>
+
+            <p>
+                One small report can make someone's whole day.
+            </p>
+
+            <button class="primary-btn"
+                onclick="showMessage('Get started coming soon!')">
+                Join the community ↗
+            </button>
+
+        </section>
+
+    </main>
+
+    
+    <footer>
+
+        <a href="#" class="brand footer-brand">
+            <span class="brand-icon">F</span>
+            FOUNDLY<span class="brand-dot">.</span>
+        </a>
+
+        <p>Lost. Found. Reconnected.</p>
+
+        <span>© 2026 FOUNDLY. ALL RIGHTS RESERVED.</span>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
