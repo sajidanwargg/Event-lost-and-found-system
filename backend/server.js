@@ -7,6 +7,9 @@ const cors = require("cors");
 // Load environment variables
 require("dotenv").config();
 
+// Import authentication routes
+const authRoutes = require("./routes/authRoutes");
+
 // Create Express application
 const app = express();
 
@@ -29,6 +32,9 @@ app.get("/api/test", (req, res) => {
         message: "Campus Lost & Found API is working!"
     });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Start server
 app.listen(PORT, () => {
