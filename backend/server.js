@@ -1,26 +1,27 @@
-// Import Express
-const express = require("express");
 
-// Import CORS
+const express = require("express");
 const cors = require("cors");
 
-// Load environment variables
 require("dotenv").config();
 
-// Import authentication routes
-const authRoutes = require("./routes/authRoutes");
+const connectDB = require("./config/db");
 
-// Create Express application
+// Import routes
+const authRoutes = require("./routes/authRoutes");
+const itemRoutes = require("./routes/itemRoutes");
+const claimRoutes = require("./routes/claimRoutes");
+const messageRoutes = require("./routes/messageRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+
 const app = express();
 
-// Define server port
 const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Root route
 app.get("/", (req, res) => {
     res.send("Campus Lost & Found Backend is Running!");
 });
@@ -33,10 +34,25 @@ app.get("/api/test", (req, res) => {
     });
 });
 
-// Authentication routes
+// API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/items", itemRoutes);
+app.use("/api/claims", claimRoutes);
+app.use("/api/messages", messageRoutes);
+app.use("/api/admin", adminRoutes);
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+// Start server after connecting to MongoDB
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server running on http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
