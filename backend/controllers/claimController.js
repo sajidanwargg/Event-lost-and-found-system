@@ -102,6 +102,30 @@ const getMyClaims = async (req, res) => {
     }
 };
 
+// Get claims received by the logged-in item owner
+const getReceivedClaims = async (req, res) => {
+    try {
+        const claims = await Claim.find({
+            owner: req.user.userId
+        })
+            .populate("item")
+            .populate("claimant", "name email")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            count: claims.length,
+            claims
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to retrieve received claims."
+        });
+    }
+};
+
 // Approve, reject, or cancel a claim
 const updateClaimStatus = async (req, res) => {
     try {
@@ -217,5 +241,6 @@ const updateClaimStatus = async (req, res) => {
 module.exports = {
     createClaim,
     getMyClaims,
+    getReceivedClaims,
     updateClaimStatus
 };

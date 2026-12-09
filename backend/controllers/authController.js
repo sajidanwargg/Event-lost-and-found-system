@@ -1,6 +1,8 @@
+
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+console.log("FOUNDLY AUTH CONTROLLER LOADED:", __filename);
 
 // Generate JWT token
 const generateToken = (user) => {
@@ -16,13 +18,11 @@ const generateToken = (user) => {
     );
 };
 
-
 // REGISTER USER
 const register = async (req, res) => {
     try {
         const { name, email, password, studentId, phone } = req.body;
 
-        // Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 success: false,
@@ -30,7 +30,6 @@ const register = async (req, res) => {
             });
         }
 
-        // Validate password length
         if (password.length < 8) {
             return res.status(400).json({
                 success: false,
@@ -38,7 +37,6 @@ const register = async (req, res) => {
             });
         }
 
-        // Check existing email
         const existingUser = await User.findOne({
             email: email.trim().toLowerCase()
         });
@@ -50,10 +48,11 @@ const register = async (req, res) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // Create user
+        console.log("PASSWORD HASHING SUCCESSFUL");
+        console.log("ABOUT TO CREATE USER");
+
         const user = await User.create({
             name: name.trim(),
             email: email.trim().toLowerCase(),
@@ -63,7 +62,9 @@ const register = async (req, res) => {
             role: "user"
         });
 
-        // Generate token
+        console.log("USER CREATED:", user._id);
+        console.log("JWT SECRET EXISTS:", !!process.env.JWT_SECRET);
+
         const token = generateToken(user);
 
         return res.status(201).json({
@@ -83,11 +84,10 @@ const register = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Server error during registration."
+            message: error.message
         });
     }
 };
-
 
 // LOGIN USER
 const login = async (req, res) => {
@@ -101,7 +101,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Find user
         const user = await User.findOne({
             email: email.trim().toLowerCase()
         });
@@ -113,7 +112,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Compare passwords
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
@@ -123,7 +121,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Generate token
         const token = generateToken(user);
 
         return res.status(200).json({
@@ -143,11 +140,10 @@ const login = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Server error during login."
+            message: error.message
         });
     }
 };
-
 
 // GET CURRENT USER
 const getMe = async (req, res) => {
@@ -177,9 +173,4 @@ const getMe = async (req, res) => {
     }
 };
 
-
-module.exports = {
-    register,
-    login,
-    getMe
-};
+module.exports = { register, login, getMe };

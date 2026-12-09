@@ -4,6 +4,7 @@ const router = express.Router();
 const {
     createClaim,
     getMyClaims,
+    getReceivedClaims,
     updateClaimStatus
 } = require("../controllers/claimController");
 
@@ -15,8 +16,11 @@ router.use(protect);
 // Submit a claim
 router.post("/:itemId", createClaim);
 
-// Get logged-in user's claims
+// Get claims submitted by the logged-in user
 router.get("/my", getMyClaims);
+
+// Get claims received on items reported by the logged-in user
+router.get("/received", getReceivedClaims);
 
 // Update claim status
 router.patch("/:claimId", updateClaimStatus);

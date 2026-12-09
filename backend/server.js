@@ -40,7 +40,14 @@ app.use("/api/items", itemRoutes);
 app.use("/api/claims", claimRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/admin", adminRoutes);
-
+// Temporary error logger
+app.use((err, req, res, next) => {
+    console.error("BACKEND ERROR:", err);
+    res.status(500).json({
+        success: false,
+        message: err.message
+    });
+});
 // Start server after connecting to MongoDB
 const startServer = async () => {
     try {

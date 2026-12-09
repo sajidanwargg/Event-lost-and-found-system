@@ -4,12 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>FOUNDLY - Lost and Found System</title>
-
     <link rel="stylesheet" href="style.css">
-
-    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -33,21 +29,18 @@
             <a href="#about">About</a>
         </nav>
 
-        <div class="nav-actions">
-            <button class="login-btn"
-                onclick="showMessage('Login page coming soon!')">
-                Log in
-            </button>
-
-            <button class="nav-cta"
-                onclick="showMessage('Registration page coming soon!')">
-                Get Started ↗
-            </button>
+        <div class="nav-actions" id="nav-actions">
+            <button class="login-btn" type="button" onclick="openAuthModal('login')">Log in</button>
+            <button class="nav-cta" type="button" onclick="openAuthModal('register')">Get Started ↗</button>
         </div>
 
-        <button class="menu-toggle" onclick="toggleMenu()">
-            ☰
-        </button>
+        <div class="user-actions hidden" id="user-actions">
+            <span id="welcome-user"></span>
+            <button class="login-btn" type="button" onclick="openDashboard()">My account</button>
+            <button class="nav-cta" type="button" onclick="logout()">Log out</button>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 
     </header>
 
@@ -78,13 +71,11 @@
 
                 <div class="hero-actions">
 
-                    <button class="primary-btn"
-                        onclick="showMessage('Lost item reporting coming soon!')">
+                    <button class="primary-btn" type="button" onclick="openItemModal('lost')">
                         Report a lost item ↗
                     </button>
 
-                    <button class="outline-btn"
-                        onclick="showMessage('Found item reporting coming soon!')">
+                    <button class="outline-btn" type="button" onclick="openItemModal('found')">
                         I found something →
                     </button>
 
@@ -183,4 +174,402 @@
 
                 <div>
                     <span class="section-label">✳ SIMPLE BY DESIGN</span>
-                    <h2>Three steps.<br>One happy ending
+                    <h2>Three steps.<br>One happy ending.</h2>
+                </div>
+
+                <p>
+                    Losing something shouldn't be the end of the story.
+                    We've made finding it again simple.
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <div class="step-number">01 / REPORT</div>
+                    <div class="step-symbol">↗</div>
+                    <h3>Tell us what happened.</h3>
+                    <p>
+                        Report a lost or found belonging with its
+                        details and event information.
+                    </p>
+                </article>
+
+                <article class="step-card featured-step">
+                    <div class="step-number">02 / DISCOVER</div>
+                    <div class="step-symbol">⌕</div>
+                    <h3>Explore the board.</h3>
+                    <p>
+                        Browse reported items and look for the
+                        belongings you're trying to find.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <div class="step-number">03 / RECONNECT</div>
+                    <div class="step-symbol">♡</div>
+                    <h3>Make the connection.</h3>
+                    <p>
+                        Connect with the right person and take
+                        the next step towards recovery.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Explore Items -->
+        <section class="explore-section" id="explore">
+
+            <div class="explore-heading">
+
+                <div>
+                    <span class="section-label">✳ THE COMMUNITY BOARD</span>
+                    <h2>Every lost thing<br>deserves to be found.</h2>
+                </div>
+
+                <button class="explore-btn" type="button"
+                    onclick="document.getElementById('items-container').scrollIntoView({behavior:'smooth'})">
+                    Explore items ↗
+                </button>
+
+            </div>
+
+            <div class="board-controls">
+
+                <input id="item-search" type="search"
+                    placeholder="Search items or locations..."
+                    aria-label="Search items">
+
+                <select id="item-type-filter" aria-label="Filter by item type">
+                    <option value="">All reports</option>
+                    <option value="lost">Lost items</option>
+                    <option value="found">Found items</option>
+                </select>
+
+                <select id="item-category-filter" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="books">Books</option>
+                    <option value="bags">Bags</option>
+                    <option value="documents">Documents</option>
+                    <option value="personal">Personal items</option>
+                </select>
+
+                <button class="explore-btn" type="button" onclick="loadItems()">Search</button>
+
+            </div>
+
+            <p id="items-message" class="demo-note" role="status">
+                Loading community reports...
+            </p>
+
+            <div class="explore-grid" id="items-container"></div>
+
+            <p class="demo-note">
+                Reports shown here are loaded from the project database.
+            </p>
+
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="bottom-cta" id="about">
+
+            <span class="section-label">✳ BE PART OF THE GOOD</span>
+
+            <h2>
+                Someone's looking.<br>
+                <span>Someone can help.</span>
+            </h2>
+
+            <p>
+                One small report can make someone's whole day.
+            </p>
+
+            <button class="primary-btn" type="button" onclick="openAuthModal('register')">
+                Join the community ↗
+            </button>
+
+        </section>
+
+        <!-- Authentication Dialog -->
+        <div class="modal hidden" id="auth-modal"
+            role="dialog" aria-modal="true" aria-labelledby="auth-title">
+
+            <div class="modal-card">
+
+                <button class="modal-close" type="button"
+                    onclick="closeModal('auth-modal')" aria-label="Close">×</button>
+
+                <span class="section-label">✳ FOUNDLY ACCOUNT</span>
+
+                <h2 id="auth-title">Welcome back.</h2>
+
+                <p id="auth-subtitle" class="modal-intro">
+                    Log in to continue.
+                </p>
+
+                <form id="login-form">
+
+                    <label>
+                        Email
+                        <input type="email" name="email" required autocomplete="email">
+                    </label>
+
+                    <label>
+                        Password
+                        <input type="password" name="password" required autocomplete="current-password">
+                    </label>
+
+                    <button class="primary-btn form-submit" type="submit">Log in</button>
+
+                    <p class="form-switch">
+                        New here?
+                        <button type="button" class="text-button"
+                            onclick="switchAuthMode('register')">Create an account</button>
+                    </p>
+
+                </form>
+
+                <form id="register-form" class="hidden">
+
+                    <label>
+                        Full name
+                        <input type="text" name="name" required maxlength="80" autocomplete="name">
+                    </label>
+
+                    <label>
+                        Email
+                        <input type="email" name="email" required autocomplete="email">
+                    </label>
+
+                    <label>
+                        Password
+                        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+                    </label>
+
+                    <label>
+                        Student ID <span class="optional">(optional)</span>
+                        <input type="text" name="studentId">
+                    </label>
+
+                    <label>
+                        Phone <span class="optional">(optional)</span>
+                        <input type="tel" name="phone" autocomplete="tel">
+                    </label>
+
+                    <button class="primary-btn form-submit" type="submit">Create account</button>
+
+                    <p class="form-switch">
+                        Already registered?
+                        <button type="button" class="text-button"
+                            onclick="switchAuthMode('login')">Log in</button>
+                    </p>
+
+                </form>
+
+                <p id="auth-message" class="form-message" role="status"></p>
+
+            </div>
+        </div>
+
+        <!-- Report Item Dialog -->
+        <div class="modal hidden" id="item-modal"
+            role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+
+            <div class="modal-card">
+
+                <button class="modal-close" type="button"
+                    onclick="closeModal('item-modal')" aria-label="Close">×</button>
+
+                <span class="section-label">✳ COMMUNITY REPORT</span>
+
+                <h2 id="item-modal-title">Report an item</h2>
+
+                <p class="modal-intro">
+                    Please provide accurate details so the community can help.
+                </p>
+
+                <form id="item-form">
+
+                    <input type="hidden" name="type" id="item-form-type" value="lost">
+
+                    <label>
+                        Item name
+                        <input type="text" name="title" required maxlength="120">
+                    </label>
+
+                    <label>
+                        Description
+                        <textarea name="description" required rows="3" maxlength="1500"></textarea>
+                    </label>
+
+                    <label>
+                        Category
+                        <select name="category" required>
+                            <option value="">Choose a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                            <option value="bags">Bags</option>
+                            <option value="documents">Documents</option>
+                            <option value="personal">Personal items</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Location
+                        <input type="text" name="location" required maxlength="150"
+                            placeholder="e.g. Main Auditorium">
+                    </label>
+
+                    <label>
+                        Date lost/found
+                        <input type="date" name="date" required>
+                    </label>
+
+                    <label>
+                        Image URL <span class="optional">(optional)</span>
+                        <input type="url" name="image" placeholder="https://...">
+                    </label>
+
+                    <button class="primary-btn form-submit" type="submit">
+                        Submit report
+                    </button>
+
+                </form>
+
+                <p id="item-message" class="form-message" role="status"></p>
+
+            </div>
+        </div>
+
+        <!-- Claim Dialog -->
+        <div class="modal hidden" id="claim-modal"
+            role="dialog" aria-modal="true" aria-labelledby="claim-title">
+
+            <div class="modal-card">
+
+                <button class="modal-close" type="button"
+                    onclick="closeModal('claim-modal')" aria-label="Close">×</button>
+
+                <span class="section-label">✳ ITEM CLAIM</span>
+
+                <h2 id="claim-title">Claim this item</h2>
+
+                <p class="modal-intro">
+                    Describe details that help the reporter verify the item belongs to you.
+                </p>
+
+                <form id="claim-form">
+
+                    <input type="hidden" name="itemId">
+
+                    <label>
+                        Why is this yours?
+                        <textarea name="description" required rows="4" maxlength="1500"></textarea>
+                    </label>
+
+                    <button class="primary-btn form-submit" type="submit">
+                        Submit claim
+                    </button>
+
+                </form>
+
+                <p id="claim-message" class="form-message" role="status"></p>
+
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div class="modal hidden" id="dashboard-modal"
+            role="dialog" aria-modal="true" aria-labelledby="dashboard-title">
+
+            <div class="modal-card modal-card-wide">
+
+                <button class="modal-close" type="button"
+                    onclick="closeModal('dashboard-modal')" aria-label="Close">×</button>
+
+                <span class="section-label">✳ YOUR FOUNDLY SPACE</span>
+
+                <h2 id="dashboard-title">My account</h2>
+
+                <p id="dashboard-user" class="modal-intro"></p>
+
+                <div id="admin-stats" class="stats-grid hidden"></div>
+
+                <h3>Claims submitted</h3>
+
+                <div id="my-claims" class="dashboard-list">Loading...</div>
+
+                <h3 class="dashboard-subheading">Claims on your found items</h3>
+
+                <div id="received-claims" class="dashboard-list">Loading...</div>
+
+            </div>
+        </div>
+
+        <!-- Messaging Dialog -->
+        <div class="modal hidden" id="message-modal"
+            role="dialog" aria-modal="true" aria-labelledby="message-title">
+
+            <div class="modal-card">
+
+                <button class="modal-close" type="button"
+                    onclick="closeModal('message-modal')" aria-label="Close">×</button>
+
+                <span class="section-label">✳ PRIVATE CONVERSATION</span>
+
+                <h2 id="message-title">Messages</h2>
+
+                <div id="conversation" class="conversation" aria-live="polite"></div>
+
+                <form id="message-form">
+
+                    <input type="hidden" name="itemId">
+                    <input type="hidden" name="receiverId">
+                    <input type="hidden" name="claimId">
+
+                    <label>
+                        Message
+                        <textarea name="content" required rows="2" maxlength="1500"></textarea>
+                    </label>
+
+                    <button class="primary-btn form-submit" type="submit">
+                        Send message
+                    </button>
+
+                </form>
+
+                <p id="message-status" class="form-message" role="status"></p>
+
+            </div>
+        </div>
+
+        <div id="toast" class="toast hidden" role="status"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <a href="#" class="brand footer-brand">
+            <span class="brand-icon">F</span>
+            FOUNDLY<span class="brand-dot">.</span>
+        </a>
+
+        <p>Lost. Found. Reconnected.</p>
+
+        <span>© 2026 FOUNDLY. ALL RIGHTS RESERVED.</span>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
