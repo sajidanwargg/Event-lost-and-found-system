@@ -3,7 +3,7 @@
 // FOUNDLY - FRONTEND / BACKEND INTEGRATION
 // ==========================================
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://event-lost-and-found-system-1.onrender.com/api";
 const TOKEN_KEY = "foundly_token";
 
 let currentUser = null;
